@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.3*%
-%TF.CreationDate,2026-12-30T16:52:09+07:00*%
+%TF.CreationDate,2026-12-30T17:36:57+07:00*%
 %TF.ProjectId,OpenPulse-PD,4f70656e-5075-46c7-9365-2d50442e6b69,1.0*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.3) date 2026-12-30 16:52:09*
+G04 Created by KiCad (PCBNEW 10.0.3) date 2026-12-30 17:36:57*
 %MOMM*%
 %LPD*%
 G01*
@@ -209,8 +209,8 @@ X153500000Y-117200000D03*
 %TD*%
 D13*
 %TO.C,R4*%
-X110750000Y-109000000D03*
-X112250000Y-109000000D03*
+X112750000Y-109000000D03*
+X114250000Y-109000000D03*
 %TD*%
 %TO.C,R5*%
 X116750000Y-111000000D03*
