@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenPulse-PD — USB-C PD 3.0 &amp; INA226 Programmable Bench Power Logger</title>
+<style>
+  :root { --bg:#0b1120; --card:#131c31; --line:#24324d; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  .wrap { max-width:1040px; margin:0 auto; padding:32px 20px 64px; }
+  .tag { display:inline-block; font-family:Consolas,monospace; font-size:12px; color:var(--accent); border:1px solid var(--line); padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+  h1 { margin:0 0 8px; font-size:clamp(26px,4vw,40px); letter-spacing:-.5px; }
+  .lede { color:var(--muted); max-width:760px; margin:0 0 24px; font-size:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin:20px 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .card h2 { margin:0 0 10px; font-size:17px; }
+  img { width:100%; height:auto; border-radius:10px; border:1px solid var(--line); display:block; }
+  .calc-row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:12px; }
+  select, input[type=range] { accent-color:var(--accent); }
+  select { background:#0b1120; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font-size:14px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+  .kpi { background:#0b1120; border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .kpi span { display:block; font-size:11px; color:var(--muted); text-transform:uppercase; }
+  .kpi strong { font-size:19px; color:var(--accent); font-family:Consolas,monospace; }
+  .kpi.ok strong { color:var(--ok); }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin-top:8px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  code { font-family:Consolas,monospace; font-size:12.5px; color:#bae6fd; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">OPEN-SOURCE HARDWARE · CERN-OHL-S v2 · KICAD 10 + FREECAD 1.1</span>
+  <h1>OpenPulse-PD v1.0</h1>
+  <p class="lede">Turn any USB-C PD 3.0 charger into a programmable 5–20V / 3A bench power supply with 16-bit INA226 telemetry, hardware OCP MOSFET cutoff, and a zero-collision M3 3D-printed enclosure.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Assembled 3D Enclosure (69 × 45 × 22.6 mm)</h2>
+      <img src="img/openpulse_3d_iso.png" alt="OpenPulse-PD assembled 3D enclosure">
+    </div>
+    <div class="card">
+      <h2>Exploded Assembly (0.0 mm³ Collision Verified)</h2>
+      <img src="img/openpulse_3d_exploded.png" alt="OpenPulse-PD exploded mechanical and PCB assembly">
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Interactive Electrical &amp; Thermal Sanity Calculator</h2>
+    <div class="calc-row">
+      <label>PD Profile:
+        <select id="pd-v">
+          <option value="5">5 V</option>
+          <option value="9">9 V</option>
+          <option value="12" selected>12 V</option>
+          <option value="15">15 V</option>
+          <option value="20">20 V</option>
+        </select>
+      </label>
+      <label>Load Current: <strong id="i-lbl">1.50 A</strong>
+        <input id="pd-i" type="range" min="0.1" max="3.0" step="0.1" value="1.5">
+      </label>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><span>Output Power</span><strong id="k-p">18.00 W</strong></div>
+      <div class="kpi ok"><span>10 mΩ Shunt Loss</span><strong id="k-shunt">0.023 W</strong></div>
+      <div class="kpi ok"><span>TPS54302 Buck Loss</span><strong id="k-buck">0.068 W</strong></div>
+      <div class="kpi"><span>Linear LDO Would Waste</span><strong id="k-ldo">1.305 W</strong></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>Key Specs &amp; Verification Status</h2>
+    <table>
+      <thead><tr><th>Subsystem</th><th>Part / Spec</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>USB-C PD 3.0 Sink</td><td><code>CH224K</code> (ESSOP-10, 5/9/12/15/20V) + <code>SMBJ24A</code> TVS</td><td>BOM &amp; Pinout Locked</td></tr>
+        <tr><td>3.3V Logic Buck</td><td><code>TPS54302DDCR</code> (4.5–28V sync buck, ~88% eff.)</td><td>Thermal Checked</td></tr>
+        <tr><td>Current/Power Sense</td><td><code>INA226AIDGSR</code> + <code>10 mΩ 1% 2512</code> Kelvin shunt + <code>AO3401A</code> OCP</td><td>Firmware Ready</td></tr>
+        <tr><td>KiCad 10 PCB</td><td><code>64.0 × 40.0 mm</code>, 2-layer 1 oz, 4× M3, antenna keepout</td><td><code>kicad-cli drc</code> 0 Errors</td></tr>
+        <tr><td>FreeCAD 1.1 Enclosure</td><td><code>69 × 45 × 22.6 mm</code>, 2.0 mm wall, 4× M3 heat-set inserts</td><td><code>0.0 mm³</code> Interference</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<script>
+const vSel = document.getElementById('pd-v'), iRng = document.getElementById('pd-i');
+function upd() {
+  const v = Number(vSel.value), i = Number(iRng.value);
+  document.getElementById('i-lbl').textContent = i.toFixed(2) + ' A';
+  document.getElementById('k-p').textContent = (v * i).toFixed(2) + ' W';
+  document.getElementById('k-shunt').textContent = (i * i * 0.01).toFixed(3) + ' W';
+  const logicW = 3.3 * 0.15;
+  document.getElementById('k-buck').textContent = (logicW * (1 / 0.88 - 1)).toFixed(3) + ' W';
+  document.getElementById('k-ldo').textContent = ((v - 3.3) * 0.15).toFixed(3) + ' W';
+}
+vSel.addEventListener('change', upd);
+iRng.addEventListener('input', upd);
+upd();
+</script>
+</body>
+</html>

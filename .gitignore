@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.bak
+*.kicad_prl
+*-backups/
+hardware/erc_report.json
+hardware/drc_report.json
+.pio/

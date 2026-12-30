@@ -1,0 +1,23 @@
+{
+  "outer_mm": [
+    69.0,
+    45.0,
+    22.6
+  ],
+  "pcb_mm": [
+    64.0,
+    40.0,
+    1.6
+  ],
+  "wall_mm": 2.0,
+  "m3_insert_hole_mm": [
+    4.0,
+    5.5
+  ],
+  "bottom_volume_cm3": 11.69,
+  "top_volume_cm3": 8.11,
+  "interference_bottom_pcb_mm3": 0.0,
+  "interference_top_pcb_mm3": 0.0,
+  "interference_bottom_top_mm3": 0.0,
+  "fit_pass": true
+}

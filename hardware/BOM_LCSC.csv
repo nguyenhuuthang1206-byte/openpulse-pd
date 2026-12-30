@@ -1,0 +1,26 @@
+Designator,Value,Footprint,MPN,LCSC,Qty,Description
+J1,USB_C_Receptacle_USB2.0_16P,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,TYPE-C-31-M-12,C165948,1,USB-C 16-pin 2.0 Receptacle SMD
+J2,Screw_Terminal_01x02,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal,WJ128V-5.08-2P,C8465,1,5.08mm 2-Pin Output Screw Terminal (VOUT+/GND)
+J3,OLED_I2C_0.96,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,PZ254V-11-04P,C2897415,1,4-Pin 2.54mm Header for 0.96in SSD1306 I2C OLED
+U1,CH224K,Package_SO:ESSOP-10_3.9x4.9mm_P1.0mm_EP,CH224K,C970725,1,USB-C PD 3.0 / QC / AFC Sink Controller
+U2,TPS54302DDCR,Package_TO_SOT_SMD:SOT-23-6,TPS54302DDCR,C265322,1,4.5V-28V Input 3A Synchronous Buck Converter
+U3,INA226AIDGSR,Package_SO:MSOP-10_3x3mm_P0.5mm,INA226AIDGSR,C47471,1,16-Bit I2C Bidirectional Current/Power Monitor (36V)
+U4,ESP32-C3-MINI-1-N4,RF_Module:ESP32-C3-MINI-1,ESP32-C3-MINI-1-N4,C2838502,1,RISC-V WiFi/BLE MCU Module 4MB Flash
+D1,SMBJ24A,Diode_SMD:D_SMB,SMBJ24A,C176557,1,24V 600W Bidirectional/Unidirectional TVS Diode
+D2,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,USBLC6-2SC6,C7519,1,Low-Capacitance USB 2.0 ESD Protection Array
+Q1,AO3401A,Package_TO_SOT_SMD:SOT-23,AO3401A,C15127,1,P-Channel MOSFET -30V -4A High-Side Load Switch
+Q2,2N7002,Package_TO_SOT_SMD:SOT-23,2N7002,C8545,1,N-Channel MOSFET 60V Gate Driver for Q1
+L1,10uH_3A,Inductor_SMD:L_Sunlord_SWPA4020S,SWPA4020S100MT,C381082,1,10uH 2.15A Shielded Power Inductor 4x4x2mm
+R_SHUNT,10mOhm_1%_1W,Resistor_SMD:R_2512_6332Metric,CS2512FK-070R01L,C2909887,1,10 mOhm 1% 1W 2512 Current Sense Shunt
+R1,1K_0603,Resistor_SMD:R_0603_1608Metric,0603WAF1001T5E,C21190,1,CH224K VBUS Sense Series Resistor
+R2,100K_0603,Resistor_SMD:R_0603_1608Metric,0603WAF1003T5E,C25803,1,TPS54302 Feedback Upper Resistor (3.3V)
+R3,22K_0603,Resistor_SMD:R_0603_1608Metric,0603WAF2202T5E,C31850,1,TPS54302 Feedback Lower Resistor (3.3V)
+R4,4.7K_0603,Resistor_SMD:R_0603_1608Metric,0603WAF4701T5E,C23162,2,I2C SDA/SCL Pull-Up Resistors (R4, R5)
+R6,10K_0603,Resistor_SMD:R_0603_1608Metric,0603WAF1002T5E,C25804,4,EN/BOOT/Q1 Gate Pull-Up & INA226 ALERT Pull-Up (R6-R9)
+C1,22uF_35V_1206,Capacitor_SMD:C_1206_3216Metric,CL31A226KAHNNNE,C12891,2,Buck Input Bulk Ceramic Capacitors (C1, C2)
+C3,22uF_10V_0805,Capacitor_SMD:C_0805_2012Metric,CL21A226MPQNNNE,C45783,2,3.3V Rail Output Bulk Ceramic Capacitors (C3, C4)
+C5,100nF_50V_0603,Capacitor_SMD:C_0603_1608Metric,CL10B104KB8NNNC,C14663,6,Local IC Decoupling & Bootstrap Capacitors (C5-C10)
+C11,100nF_25V_0603,Capacitor_SMD:C_0603_1608Metric,CL10B104KA8NNNC,C14663,1,INA226 Differential Shunt Filter Capacitor
+SW1,EC11_Rotary_Encoder,Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,EC11E15244G1,C470752,1,Rotary Encoder with Momentary Push Switch
+SW2,Tactile_3x4mm,Button_Switch_SMD:SW_SPST_PTS810,TS-1187A-B-A-B,C318884,2,RESET & BOOT Tactile Switches (SW2, SW3)
+H1,MountingHole_M3,MountingHole:MountingHole_3.2mm_M3_Pad_Via,M3_Hole,N/A,4,M3 Mounting Holes at (4,4),(60,4),(4,36),(60,36)
