@@ -6,3 +6,5 @@ __pycache__/
 hardware/erc_report.json
 hardware/drc_report.json
 .pio/
+pcbway_upload/
+docs/img/_qa_*.png
