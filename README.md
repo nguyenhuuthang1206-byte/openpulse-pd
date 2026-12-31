@@ -8,6 +8,8 @@ A pocket bench supply that takes 5, 9, 12, 15 or 20 V from a USB-C PD charger, m
 
 > **Status:** Rev 1.1 is a checked design, not a tested product. No board has been built yet. Order a small batch first and bring it up with a current-limited supply. Do not build rev 1.0; its pin assignments were wrong.
 
+Project page: https://nguyenhuuthang1206-byte.github.io/openpulse-pd/
+
 ## Specification
 
 | Part | Choice | Notes |
