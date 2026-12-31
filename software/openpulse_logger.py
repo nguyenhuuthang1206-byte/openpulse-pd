@@ -81,6 +81,8 @@ def write_csv(samples: list[Sample], path: str) -> None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="OpenPulse-PD Telemetry Logger")
     ap.add_argument("--simulate", action="store_true", help="Run offline simulated 12V bench log")
+    ap.add_argument("--port", default="", help="Serial port of a connected board, for example COM5")
+    ap.add_argument("--seconds", type=float, default=0, help="Stop after this many seconds (0 = until Ctrl+C)")
     ap.add_argument("--csv", default="", help="Optional CSV export path")
     args = ap.parse_args(argv)
     if args.simulate:
@@ -89,7 +91,24 @@ def main(argv: list[str] | None = None) -> int:
             write_csv(samples, args.csv)
         print(json.dumps(summarize_samples(samples)))
         return 0
-    print("Use --simulate for offline verification, or pass --port COMx on a connected board.")
+    if not args.port:
+        ap.print_help()
+        return 2
+    import serial  # pip install pyserial
+
+    samples = []
+    with serial.Serial(args.port, 115200, timeout=1) as link:
+        try:
+            while args.seconds <= 0 or not samples or samples[-1].ms - samples[0].ms < args.seconds * 1000:
+                s = parse_telemetry_line(link.readline().decode("utf-8", "replace"))
+                if s:
+                    samples.append(s)
+                    print(f"{s.v:7.3f} V {s.a:7.4f} A {s.w:7.3f} W {s.mwh:9.2f} mWh")
+        except KeyboardInterrupt:
+            pass
+    if args.csv:
+        write_csv(samples, args.csv)
+    print(json.dumps(summarize_samples(samples)))
     return 0
 
 

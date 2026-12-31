@@ -1,30 +1,53 @@
-# OpenPulse-PD: USB-C PD 3.0 (5–20V / 3A) Programmable Bench Power & 16-Bit INA226 Logger
+# OpenPulse-PD: USB-C PD bench supply and power logger
 
-## Overview
-**OpenPulse-PD** turns any standard USB-C Power Delivery wall adapter into a pocket-sized, programmable **5V / 9V / 12V / 15V / 20V (up to 3A continuous)** bench power supply with **16-bit real-time voltage, current, power, and energy (mWh) telemetry** on both an onboard 0.96" OLED display and a JSON-line USB-Serial interface.
+A pocket bench supply that takes 5, 9, 12, 15 or 20 V from a USB-C PD charger, measures voltage and current, and switches the output off in hardware when the current limit is crossed.
 
-Unlike bare trigger boards that expose raw VBUS with no metering or over-current protection, OpenPulse-PD integrates a wide-input synchronous buck converter, a Kelvin-sensed 10 mΩ current shunt, hardware-triggered MOSFET cutoff, and a parametric 3D-printable enclosure with M3 heat-set brass inserts—all on a compact **64.0 × 40.0 mm 2-layer PCB** designed for standard PCBWay 1 oz manufacturing.
 
-## Key Technical Highlights
-- **Programmable USB-C PD 3.0 Sink (`CH224K`):** ESP32-C3 drives `CFG1/CFG2/CFG3` to negotiate 5V, 9V, 12V, 15V, or 20V safely via the rotary encoder or USB-Serial commands (`V5`, `V9`, `V12`, `V15`, `V20`, `ON`, `OFF`, `RST`).
-- **Proper 20V Logic Power (`TPS54302DDCR`):** Uses a 4.5V–28V synchronous buck converter for the 3.3V logic rail (~88% efficiency, <0.1W loss at 20V) instead of a linear LDO that would overheat above 12V.
-- **16-Bit Precision Metering & Fast OCP (`INA226` + `10 mΩ 1% 2512`):** 1.25 mV bus resolution and 0.125 mA current resolution (`0.09 W` shunt loss at 3A). Hardware `ALERT_N` triggers an ESP32-C3 interrupt to open the `AO3401A` high-side MOSFET immediately on over-current.
-- **DFM-Ready 2-Layer Layout:** `64.0 × 40.0 mm`, 1.6 mm FR4, 1 oz copper, `0.20 mm` min trace/space, `0.30 / 0.60 mm` vias, dedicated ESP32-C3 antenna keepout zone clear of mounting hardware, 4× M3 mounting holes.
-- **Zero-Collision Parametric 3D Enclosure (FreeCAD 1.1):** `69.0 × 45.0 × 22.6 mm` two-piece shell with `2.0 mm` walls, 4× M3 heat-set brass insert bosses (`Ø4.0 × 5.5 mm`), `+0.5 mm` PCB XY clearance, and verified `0.0 mm³` boolean interference across Bottom, Top, and PCB.
+> **Status:** Rev 1.1 is a checked design, not a tested product. No board has been built yet. Order a small batch first and bring it up with a current-limited supply. Do not build rev 1.0; its pin assignments were wrong.
 
-## Mechanical Assembly (BOM & Fasteners)
-1. Press **4× M3 × 6 mm** brass heat-set inserts into the bottom shell standoffs.
-2. Seat the `64 × 40 mm` PCB onto the `4.5 mm` shoulder stops (USB-C receptacle aligned to West slot, 5.08 mm screw terminal aligned to East slot).
-3. Close the top lid (0.96" OLED window + Ø7.8 mm EC11 encoder shaft) and secure with **4× M3 × 8 mm** socket-head cap screws.
+## Specification
 
-## Firmware & PC Logger
-- **Firmware (`firmware/src/main.cpp`):** PlatformIO / Arduino-ESP32C3 project driving CH224K, INA226, hardware OCP interrupt, SSD1306 OLED, and 5 Hz JSON-line USB-Serial telemetry.
-- **PC Logger (`software/openpulse_logger.py`):** Lightweight Python logger with CSV export and offline `--simulate` verification mode.
+| Input | USB-C PD, 5/9/12/15/20 V, 3 A design target | CH224A sink controller, controlled over I2C |
+| Controller | ESP32-C3-WROOM-02 | USB serial for logging and flashing |
+| 3.3 V supply | TPS54302 buck, 6.8 uH, 44 uF | Runs from the negotiated voltage, so no hot linear regulator at 20 V |
+| Metering | INA226, 10 mOhm shunt with separate sense traces | 2.5 uV per step, which is 0.25 mA |
+| Output switch | AOSP21321 P-channel MOSFET | INA226 ALERT pulls the gate driver low directly, without waiting for firmware |
+| User interface | 0.96 in SSD1306 OLED, rotary encoder | Turn to choose, press to apply, hold to switch the output |
+| Protection | SMBJ22A surge clamp, USBLC6-2 on USB data | Output stays off until the measured voltage is within 10 % of the request |
+| Board | 84 x 48 mm, 2 layers, 1.6 mm, 1 oz | 46 parts, 0.15 mm minimum clearance |
+| Case | 89.0 x 53.0 x 20.1 mm, 3D printed | M3 inserts, M3 x 12 screws |
 
-## Current Validation Status
-- **Verified:** KiCad 10 board outline & DFM rules (`kicad-cli pcb drc`: 0 errors), FreeCAD 1.1 boolean collision check (`fit_report.json`: `0.0 mm³` interference), LCSC BOM availability check, and Python telemetry logger unit tests.
-- **Next Milestone:** Physical PCB fabrication, SMD assembly, and 20V/3A thermal load bench testing (not yet bench-tested on soldered hardware).
+## How it behaves
 
-## License
-- Hardware & 3D CAD: **CERN-OHL-S v2**
-- Firmware & Python Software: **MIT**
+- The output can only be switched on when the measured voltage matches the requested one.
+- Changing the voltage always switches the output off first.
+- The alert is latched. It has to be cleared with RST before the output can be used again.
+- The 28 V mode of the CH224A is not used. The clamp, MOSFET and capacitors are chosen for 20 V.
+
+## Build
+
+1. Solder the board (all SMD parts are on the top side), then the screw terminal and the encoder.
+2. Solder the OLED module on J3 with its spacer, GND to pin 1. Trim the pins.
+3. Press four M3 x 6 mm heat-set inserts (4.0 mm hole) into the base.
+4. Place the board, close the lid and fit four M3 x 12 screws. Add a 16 mm knob.
+
+Check part availability before ordering. Component substitutions need the same footprint and ratings.
+
+## What was checked
+
+- KiCad 10 electrical rules: 0 errors. Design rules: 0 errors, 0 unconnected, 0 schematic mismatches. The remaining warnings are silkscreen only.
+- Every IC pin number and pin name comes from the KiCad library or the datasheet, and was listed from the finished board and read through once more.
+- The case was checked against the 3D board with its components: no collisions (119 bodies).
+- The firmware compiles with PlatformIO for the module on the board. It has not run on hardware yet.
+
+## Changes from rev 1.0
+
+- TPS54302, ESP32-C3 and USB-C pins now follow the datasheets. In rev 1.0 they did not.
+- CH224K with three GPIO lines replaced by CH224A on I2C.
+- AO3401A replaced by AOSP21321, which tolerates the gate voltage at 20 V.
+- Over-current switch-off no longer depends on an interrupt routine.
+- Board grew from 64 x 40 mm to 84 x 48 mm to give the parts and the 3 A copper real room.
+
+All images are renders made from the design files.
+Source files: https://github.com/nguyenhuuthang1206-byte/openpulse-pd
+License: hardware CERN-OHL-S v2, firmware MIT.

@@ -1,0 +1,31 @@
+Item,Designator,Qty,Manufacturer Part Number,Value,Package,Description
+1,J1,1,TYPE-C-31-M-12,USB-C PD in,USB_C_Receptacle_HRO_TYPE-C-31-M-12,USB 2.0-only 16P Type-C Receptacle connector
+2,D2,1,USBLC6-2SC6,USBLC6-2SC6,SOT-23-6,"Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+3,D1,1,SMBJ22A,SMBJ22A,D_SMB,Zener diode
+4,U1,1,CH224A,CH224A (0x22/0x23),SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm,"USB PD sink controller, 5-28 V, I2C, ESSOP-10"
+5,C5,1,GRM21BR71H105KA12L,1uF 50V,C_0805_2012Metric,Unpolarized capacitor
+6,R1,1,RC0603FR-076K8L,6.8k,R_0603_1608Metric,Resistor
+7,"R9,R8,R12,R17,R7,R11,R18",7,RC0603FR-0710KL,10k,R_0603_1608Metric,Resistor
+8,"C1,C10",2,GRM31CR6YA106KA12L,10uF 35V,C_1206_3216Metric,Unpolarized capacitor
+9,"C2,C6,C11,C12,C8",5,GRM188R71H104KA93D,100nF 50V,C_0603_1608Metric,Unpolarized capacitor
+10,U2,1,TPS54302DDCR,TPS54302,SOT-23-6,"3A, 4.5 to 28V Input, EMI Friendly integrated switch synchronous step-down regulator, pulse-skipping, SOT-23-6"
+11,L1,1,SRN8040TA-6R8M,6.8uH 5.1A,L_Bourns_SRN8040TA,Inductor
+12,"R2,R6,R16",3,RC0603FR-07100KL,100k,R_0603_1608Metric,Resistor
+13,R3,1,RC0603FR-0722K1L,22.1k,R_0603_1608Metric,Resistor
+14,C7,1,GRM1885C1H470JA01D,47pF 50V,C_0603_1608Metric,Unpolarized capacitor
+15,"C3,C4",2,GRM31CR61C226KE15L,22uF 16V,C_1206_3216Metric,Unpolarized capacitor
+16,R13,1,CRA2512-FZ-R010ELF,10mR 1%,R_2512_6332Metric,Resistor
+17,"R14,R15",2,RC0603FR-0710RL,10R,R_0603_1608Metric,Resistor
+18,U3,1,INA226AIDGSR,INA226 (0x40),MSOP-10_3x3mm_P0.5mm,"High-Side or Low-Side Measurement, Bi-Directional Current and Power Monitor (0-36V) with I2C Compatible Interface, TSSOP-10 (Texas DGS0010A / VSSOP)"
+19,Q1,1,AOSP21321,AOSP21321,SOIC-8_3.9x4.9mm_P1.27mm,"-6.7A Id, -20V Vds, P-Channel HEXFET Power MOSFET, SO-8"
+20,Q2,1,2N7002,2N7002,SOT-23,"0.115A Id, 60V Vds, N-Channel MOSFET, SOT-23"
+21,D3,1,B5819W-TP,B5819W,D_SOD-123,Schottky diode
+22,J2,1,1715721,OUT 3A,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+23,U4,1,ESP32-C3-WROOM-02-N4,ESP32-C3-WROOM-02-N4,ESP32-C3-WROOM-02,"802.11 b/g/n Wi­Fi and Bluetooth 5 module, ESP32­C3 SoC, RISC­V microprocessor, On-board antenna"
+24,C9,1,GRM21BR61C106KE15L,10uF 16V,C_0805_2012Metric,Unpolarized capacitor
+25,C14,1,GRM188R61E105KA12D,1uF 25V,C_0603_1608Metric,Unpolarized capacitor
+26,"R4,R5",2,RC0603FR-074K7L,4.7k,R_0603_1608Metric,Resistor
+27,SW2,1,PTS810 SJM 250 SMTR LFS,BOOT,SW_SPST_PTS810,"Push button switch, generic, two pins"
+28,SW3,1,PTS810 SJM 250 SMTR LFS,RESET,SW_SPST_PTS810,"Push button switch, generic, two pins"
+29,J3,1,61300411121,OLED 0.96in I2C,PinHeader_1x04_P2.54mm_Vertical,"Generic connector, single row, 01x04, script generated"
+30,SW1,1,EC11E15244G1,EC11E,RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,"Rotary encoder, dual channel, incremental quadrate outputs, with switch and MP Pin"

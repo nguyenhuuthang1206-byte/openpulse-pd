@@ -1,23 +1,18 @@
 {
+  "project": "OpenPulse-PD",
+  "rev": "1.1",
   "outer_mm": [
-    69.0,
-    45.0,
-    22.6
+    89.0,
+    53.0,
+    20.1
   ],
-  "pcb_mm": [
-    64.0,
-    40.0,
-    1.6
-  ],
-  "wall_mm": 2.0,
-  "m3_insert_hole_mm": [
-    4.0,
-    5.5
-  ],
-  "bottom_volume_cm3": 11.69,
-  "top_volume_cm3": 8.11,
-  "interference_bottom_pcb_mm3": 0.0,
-  "interference_top_pcb_mm3": 0.0,
-  "interference_bottom_top_mm3": 0.0,
-  "fit_pass": true
+  "checked_against": "hardware/OpenPulse-PD.step with component models",
+  "solids_checked": 119,
+  "clashes": [],
+  "fit_pass": true,
+  "screw": "M3 x 12 socket head, seat to insert bottom 12.2 mm",
+  "volume_cm3": {
+    "Base": 14.35,
+    "Lid": 13.95
+  }
 }

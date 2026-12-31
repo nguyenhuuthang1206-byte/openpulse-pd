@@ -8,3 +8,5 @@ hardware/drc_report.json
 .pio/
 pcbway_upload/
 docs/img/_qa_*.png
+pcbway_upload*/
+fp-info-cache
