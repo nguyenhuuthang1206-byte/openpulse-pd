@@ -1,5 +1,7 @@
 # OpenPulse-PD — USB-C PD 3.0 & INA226 Programmable Bench Power Logger
 
+> **Do not fabricate rev 1.0.** A pin-by-pin review on 31 Dec 2026 found that the TPS54302 (U2) pin order does not match the datasheet, the ESP32-C3-MINI-1 (U4) and USB-C (J1) footprints do not match the real parts, and the schematic netlist ties the current-sense output to GND. ERC and DRC pass because the symbols and footprints share the same wrong numbering. A corrected revision is in progress.
+
 Open-source hardware (`CERN-OHL-S v2`) + open-source firmware (`MIT`) programmable bench power supply and 16-bit current/power logger built around **ESP32-C3**, **CH224K** (USB-C PD 3.0 sink), **TPS54302** (28V→3.3V synchronous buck), and **INA226** (10 mΩ Kelvin shunt).
 
 ## Repository Structure
